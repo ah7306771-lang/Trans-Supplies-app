@@ -2321,6 +2321,30 @@
 </div>
 
 <script>
+/* Arabic-to-Latin transliteration for safe (ASCII-only) PDF file names.
+   Some phones/WhatsApp versions corrupt Arabic characters in shared/downloaded
+   file names (a known device/app-level bug), so exported file names are
+   built in Latin letters + numbers only. The document CONTENT stays fully
+   Arabic — this only affects the saved/shared file's name. */
+window.safeFileName = function(str){
+  var map = {
+    'ا':'a','أ':'a','إ':'i','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h',
+    'خ':'kh','د':'d','ذ':'th','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d',
+    'ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m',
+    'ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'a','ئ':'e','ؤ':'o',
+    '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'
+  };
+  var s = String(str == null ? '' : str).trim();
+  s = s.replace(/[ً-ٰٟ]/g, ''); // strip Arabic diacritics
+  s = s.replace(/[؀-ۿ]/g, function(ch){ return map[ch] !== undefined ? map[ch] : ''; });
+  s = s.replace(/\s+/g, '-');
+  s = s.replace(/[^A-Za-z0-9\-_]/g, '');
+  s = s.replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+  return s;
+};
+</script>
+
+<script>
 (function(){
   var APP_USER = 'TRANS';
   var APP_PASS = '1234';
@@ -2874,8 +2898,8 @@
   }
 
   function qteFileName(){
-    const num = $('qteNum').value.trim().replace(/\s+/g,'-') || 'جديد';
-    return `عرض-سعر-${num}.pdf`;
+    const num = safeFileName($('qteNum').value) || 'New';
+    return `Quote-${num}.pdf`;
   }
 
   function validateQteRequired(){
@@ -3239,9 +3263,9 @@
   }
 
   function fileName(){
-    const num = $('docNum').value.trim().replace(/\s+/g,'-') || 'جديد';
-    const factory = $('factory').value.trim().replace(/\s+/g,'-') || '';
-    return `تفويض-${num}${factory ? '-'+factory : ''}.pdf`;
+    const num = safeFileName($('docNum').value) || 'New';
+    const factory = safeFileName($('factory').value);
+    return `Tafweed-${num}${factory ? '-'+factory : ''}.pdf`;
   }
 
   function requireDocNum(){
@@ -3487,8 +3511,8 @@
   }
 
   function fileName2(){
-    const num = $('docNum2').value.trim().replace(/\s+/g,'-') || 'جديد';
-    return `تفويض-عام-${num}.pdf`;
+    const num = safeFileName($('docNum2').value) || 'New';
+    return `Tafweed-Aam-${num}.pdf`;
   }
 
   function requireDocNum2(){
@@ -3626,8 +3650,8 @@
   }
 
   function fileNameChecks(){
-    const num = $('docNumChecks').value.trim().replace(/\s+/g,'-') || 'جديد';
-    return `تفويض-شيكات-${num}.pdf`;
+    const num = safeFileName($('docNumChecks').value) || 'New';
+    return `Tafweed-Sheekat-${num}.pdf`;
   }
 
   function requireFieldsChecks(){
@@ -3912,8 +3936,8 @@
   }
 
   function ordFileName(){
-    const num = $('ordNum').value.trim().replace(/\s+/g,'-') || 'جديد';
-    return `امر-شراء-${num}.pdf`;
+    const num = safeFileName($('ordNum').value) || 'New';
+    return `Order-${num}.pdf`;
   }
 
   function validateOrdRequired(){
@@ -4067,8 +4091,8 @@
   }
 
   function fileNameLeave(){
-    var n = $('empNameLeave').value.trim().replace(/\s+/g,'-') || 'موظف';
-    return 'طلب-اجازة-' + n + '.pdf';
+    var n = safeFileName($('empNameLeave').value) || 'Employee';
+    return 'Leave-Request-' + n + '.pdf';
   }
 
   function requireFieldsLeave(){
@@ -4220,9 +4244,9 @@
   }
 
   function fileNamePerm(){
-    var n = $('empNamePerm').value.trim().replace(/\s+/g,'-') || 'موظف';
-    var t = $('reqTypePerm').value === 'اذن' ? 'اذن' : 'مأمورية';
-    return 'طلب-' + t + '-' + n + '.pdf';
+    var n = safeFileName($('empNamePerm').value) || 'Employee';
+    var t = $('reqTypePerm').value === 'اذن' ? 'Permission' : 'Mission';
+    return 'Request-' + t + '-' + n + '.pdf';
   }
 
   function requireFieldsPerm(){
@@ -4374,8 +4398,8 @@
   }
 
   function fileNameAdv(){
-    var n = $('empNameAdv').value.trim().replace(/\s+/g,'-') || 'موظف';
-    return 'طلب-سلفة-' + n + '.pdf';
+    var n = safeFileName($('empNameAdv').value) || 'Employee';
+    return 'Advance-Request-' + n + '.pdf';
   }
 
   function requireFieldsAdv(){
@@ -4515,8 +4539,8 @@
   }
 
   function fileNameCash(){
-    var n = $('empNameCash').value.trim().replace(/\s+/g,'-') || 'موظف';
-    return 'طلب-صرف-نقدية-' + n + '.pdf';
+    var n = safeFileName($('empNameCash').value) || 'Employee';
+    return 'Cash-Request-' + n + '.pdf';
   }
 
   function requireFieldsCash(){
