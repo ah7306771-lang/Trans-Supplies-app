@@ -673,7 +673,18 @@
     overflow:auto;padding:20px 12px;
   }
   .qte-preview-modal{max-width:850px;margin:0 auto;}
-  .qte-preview-toolbar{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .qte-preview-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .qte-icon-btn{
+    width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    box-shadow:0 1px 3px rgba(0,0,0,0.25);transition:filter .15s,transform .15s;
+  }
+  .qte-icon-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .qte-icon-btn svg{width:16px;height:16px;display:block;}
+  .qte-icon-btn.qte-btn-download{background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;}
+  .qte-icon-btn.qte-btn-share{background:#25D366;color:#fff;}
+  .qte-icon-btn.qte-btn-close{background:#eef0f2;color:#555;border:1px solid #cfd4d8;}
+  .qte-icon-btn.qte-btn-close:hover{background:#e2e5e8;}
   .qte-preview-page-outer{
     width:100%;display:flex;justify-content:center;overflow:hidden;
   }
@@ -1495,9 +1506,9 @@
 <div id="qtePreviewOverlay" class="qte-preview-overlay" style="display:none;">
   <div class="qte-preview-modal">
     <div class="qte-preview-toolbar">
-      <button type="button" id="qtePreviewDownloadBtn" class="btn btn-primary" style="width:auto;padding:10px 20px;">⬇ تحميل</button>
-      <button type="button" id="qtePreviewShareBtn" class="btn btn-secondary" style="width:auto;padding:10px 20px;">↗ مشاركة</button>
-      <button type="button" id="qtePreviewCloseBtn" class="btn btn-secondary" style="width:auto;padding:10px 20px;">✕ إغلاق المعاينة</button>
+      <button type="button" id="qtePreviewDownloadBtn" class="qte-icon-btn qte-btn-download" title="تحميل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button>
+      <button type="button" id="qtePreviewShareBtn" class="qte-icon-btn qte-btn-share" title="مشاركة عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.32 2 11.65c0 1.98.62 3.82 1.68 5.35L2.6 21.4l4.55-1.16a10.4 10.4 0 0 0 4.85 1.2c5.52 0 10-4.32 10-9.65C22 6.32 17.52 2 12 2Zm0 17.6c-1.55 0-3.02-.4-4.28-1.1l-.31-.18-3.03.77.8-2.9-.2-.3a7.86 7.86 0 0 1-1.28-4.24c0-4.4 3.7-7.95 8.3-7.95s8.3 3.55 8.3 7.95-3.7 7.95-8.3 7.95Zm4.6-5.95c-.25-.13-1.48-.72-1.7-.8-.23-.08-.4-.13-.56.13-.17.25-.65.8-.8.97-.15.17-.3.19-.55.06-.25-.13-1.06-.38-2.02-1.22-.75-.65-1.25-1.46-1.4-1.7-.14-.26-.02-.4.11-.52.11-.11.25-.3.37-.44.13-.15.17-.26.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.32-.77-1.8-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.83-.87 2.03s.9 2.37 1.02 2.53c.13.17 1.77 2.68 4.3 3.75.6.25 1.07.4 1.44.52.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28Z"/></svg></button>
+      <button type="button" id="qtePreviewCloseBtn" class="qte-icon-btn qte-btn-close" title="إغلاق المعاينة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14"/><path d="M19 5L5 19"/></svg></button>
     </div>
     <div class="qte-preview-page-outer" id="qtePreviewPageOuter">
       <div class="qte-preview-page" id="qtePreviewPage">
@@ -2297,9 +2308,9 @@
 <div id="docPreviewOverlay" class="qte-preview-overlay" style="display:none;">
   <div class="qte-preview-modal">
     <div class="qte-preview-toolbar">
-      <button type="button" id="docPreviewDownloadBtn" class="btn btn-primary" style="width:auto;padding:10px 20px;">⬇ تحميل</button>
-      <button type="button" id="docPreviewShareBtn" class="btn btn-secondary" style="width:auto;padding:10px 20px;">↗ مشاركة</button>
-      <button type="button" id="docPreviewCloseBtn" class="btn btn-secondary" style="width:auto;padding:10px 20px;">✕ إغلاق المعاينة</button>
+      <button type="button" id="docPreviewDownloadBtn" class="qte-icon-btn qte-btn-download" title="تحميل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button>
+      <button type="button" id="docPreviewShareBtn" class="qte-icon-btn qte-btn-share" title="مشاركة عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.32 2 11.65c0 1.98.62 3.82 1.68 5.35L2.6 21.4l4.55-1.16a10.4 10.4 0 0 0 4.85 1.2c5.52 0 10-4.32 10-9.65C22 6.32 17.52 2 12 2Zm0 17.6c-1.55 0-3.02-.4-4.28-1.1l-.31-.18-3.03.77.8-2.9-.2-.3a7.86 7.86 0 0 1-1.28-4.24c0-4.4 3.7-7.95 8.3-7.95s8.3 3.55 8.3 7.95-3.7 7.95-8.3 7.95Zm4.6-5.95c-.25-.13-1.48-.72-1.7-.8-.23-.08-.4-.13-.56.13-.17.25-.65.8-.8.97-.15.17-.3.19-.55.06-.25-.13-1.06-.38-2.02-1.22-.75-.65-1.25-1.46-1.4-1.7-.14-.26-.02-.4.11-.52.11-.11.25-.3.37-.44.13-.15.17-.26.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.32-.77-1.8-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.83-.87 2.03s.9 2.37 1.02 2.53c.13.17 1.77 2.68 4.3 3.75.6.25 1.07.4 1.44.52.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28Z"/></svg></button>
+      <button type="button" id="docPreviewCloseBtn" class="qte-icon-btn qte-btn-close" title="إغلاق المعاينة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14"/><path d="M19 5L5 19"/></svg></button>
     </div>
     <div class="qte-preview-page-outer" id="docPreviewPageOuter">
       <div class="qte-preview-page" id="docPreviewPage">
