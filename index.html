@@ -479,6 +479,12 @@
   @media (min-width:900px){
     #homeScreen .gate-card.home-card{max-width:900px!important;}
     #homeScreen .home-carousel{max-width:760px;}
+    /* On a wide-but-short desktop browser window, vertical centering can leave the
+       card starting too close to the top, so its opaque background covers the
+       absolutely-positioned header/back-bar (logo, date, time, back button) sitting
+       above it. Force enough top clearance so the header/back-bar is always visible. */
+    .home-screen-shifted .gate-card,
+    .shifted-bar-screen .gate-card{margin-top:120px;}
   }
   .home-header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;align-items:center;min-height:50px;padding:18px 24px 0;}
   .home-header-logo img{width:150px;height:auto;max-height:66px;object-fit:contain;display:block;}
@@ -772,6 +778,49 @@
     .wa-float-label{display:none;}
   }
 
+  /* ---------- Login screen redesign ---------- */
+  #loginScreen.gate-screen{
+    background:
+      radial-gradient(1100px 620px at 18% -8%, rgba(25,118,210,.10), transparent 60%),
+      radial-gradient(900px 560px at 105% 100%, rgba(226,98,31,.08), transparent 55%),
+      linear-gradient(180deg,#f4f8fc 0%, #eef4fa 55%, #eaf1f8 100%);
+    position:relative;overflow:hidden;
+  }
+  #loginScreen.gate-screen::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(25,118,210,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(25,118,210,.05) 1px, transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
+    -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 72%);
+  }
+  #loginScreen .gate-card{padding-top:34px;position:relative;z-index:1;}
+  .login-tagline{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.3px;margin:-6px 0 16px;}
+  .login-stage{
+    background:linear-gradient(180deg,#f2f8ff,#eaf3ff);
+    border:1px solid #e1edfb;border-radius:18px;padding:6px 8px 2px;margin-bottom:18px;
+  }
+  .login-stage .crane-scene{margin:0 auto;}
+  .login-input-wrap{position:relative;}
+  .login-input-wrap input{padding-left:14px!important;padding-right:44px!important;}
+  .login-input-icon{
+    position:absolute;top:50%;right:14px;transform:translateY(-50%);
+    width:18px;height:18px;color:#9fb7d4;pointer-events:none;
+  }
+  .login-input-wrap input:focus ~ .login-input-icon{color:var(--steel);}
+  #loginForm .btn-primary.login-submit-v2{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 14px 26px -10px rgba(13,71,161,.55);
+  }
+  #loginForm .btn-primary.login-submit-v2:hover{filter:brightness(1.06);}
+  .login-submit-arrow{width:18px;height:18px;transform:scaleX(-1);}
+  .login-credit-tag{
+    position:absolute;left:0;right:0;bottom:14px;text-align:center;z-index:1;
+    font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--ink-soft);opacity:.8;
+  }
+  .login-credit-tag b{color:#0d47a1;font-weight:800;}
+
 </style>
 </head>
 <body>
@@ -784,10 +833,11 @@
 
 <!-- LOGIN SCREEN -->
 <div id="loginScreen" class="gate-screen stacked-byline-screen">
-  <div class="home-footer-byline top-byline">BY/ Ahmed Hamdy</div>
   <div class="gate-card">
     <div class="gate-logo" id="loginLogoSlot"></div>
+    <div class="login-tagline">منصّة إدارة التفويضات والطلبات</div>
 
+    <div class="login-stage">
     <div class="crane-scene" aria-hidden="true">
       <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
         <line x1="0" y1="115" x2="400" y2="115" stroke="#c9d6e3" stroke-width="2"/>
@@ -884,25 +934,36 @@
         </g>
       </svg>
     </div>
+    </div>
     <form id="loginForm" autocomplete="off">
       <div class="field">
         <label for="loginUser">اسم المستخدم</label>
-        <input type="text" id="loginUser" autocomplete="username" required>
+        <div class="login-input-wrap">
+          <input type="text" id="loginUser" autocomplete="username" required>
+          <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
       </div>
       <div class="field">
         <label for="loginPass">كلمة المرور</label>
-        <input type="password" id="loginPass" autocomplete="current-password" required>
+        <div class="login-input-wrap">
+          <input type="password" id="loginPass" autocomplete="current-password" required>
+          <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
       </div>
       <label class="remember-row">
         <input type="checkbox" id="rememberMe" checked>
         تذكر اسم المستخدم وكلمة المرور
       </label>
-      <button type="submit" class="btn btn-primary" style="width:100%;">دخول</button>
+      <button type="submit" class="btn btn-primary login-submit-v2" style="width:100%;">
+        دخول
+        <svg class="login-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
       <div class="status-msg err" id="loginError"></div>
       <button type="button" id="forgotBtn" class="forgot-link">ذكرني بكلمة المرور</button>
       <div id="passwordHint" class="password-hint" style="display:none;"></div>
     </form>
   </div>
+  <div class="login-credit-tag">BY / <b>Ahmed Hamdy</b></div>
 </div>
 
 <!-- HOME SCREEN -->
@@ -2381,6 +2442,36 @@ window.safeFileName = function(str){
 </script>
 
 <script>
+/* Auto-incrementing document number for "تفويض المصريين" (the #docNum field).
+   The last used number is saved in this browser's localStorage, so it keeps
+   counting up across visits/restarts on the same device. Opening the form
+   suggests the next number automatically; the counter only advances once a
+   PDF is actually downloaded or shared, so just viewing/cancelling never
+   skips a number. Manually editing the number before generating the PDF is
+   respected — the next suggestion is always "whatever number was last used" + 1. */
+(function(){
+  var STORAGE_KEY = 'transTafweedMasriaLastNum_v1';
+
+  window.suggestNextTafweedMasriaNumber = function(){
+    var last = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+    if (isNaN(last)) last = 0;
+    var next = last + 1;
+    var width = String(last || 1).length;
+    if (width < 4) width = 4;
+    return String(next).padStart(width, '0');
+  };
+
+  window.commitTafweedMasriaNumber = function(value){
+    var digits = String(value == null ? '' : value).replace(/[^0-9]/g, '');
+    if (!digits) return;
+    var n = parseInt(digits, 10);
+    if (isNaN(n)) return;
+    localStorage.setItem(STORAGE_KEY, String(n));
+  };
+})();
+</script>
+
+<script>
 (function(){
   var APP_USER = 'TRANS';
   var APP_PASS = '1234';
@@ -2539,6 +2630,12 @@ window.safeFileName = function(str){
       }
       var titleEl = document.getElementById('appTitle');
       if (titleEl) titleEl.textContent = COMPANY_LABELS[company] || 'تفويضات ترانس سبلاي';
+      if (company === 'masria') {
+        var docNumEl = document.getElementById('docNum');
+        if (docNumEl && window.suggestNextTafweedMasriaNumber) {
+          docNumEl.value = window.suggestNextTafweedMasriaNumber();
+        }
+      }
       showScreen('app');
     });
   });
@@ -3317,6 +3414,7 @@ window.safeFileName = function(str){
 
   $('downloadBtn').addEventListener('click', async () => {
     if(!requireDocNum()) return;
+    if (window.commitTafweedMasriaNumber) window.commitTafweedMasriaNumber($('docNum').value);
     const btn = $('downloadBtn');
     btn.disabled = true;
     setStatus('جارٍ إنشاء الملف…');
@@ -3336,6 +3434,7 @@ window.safeFileName = function(str){
 
   $('shareBtn').addEventListener('click', async () => {
     if(!requireDocNum()) return;
+    if (window.commitTafweedMasriaNumber) window.commitTafweedMasriaNumber($('docNum').value);
     const btn = $('shareBtn');
     btn.disabled = true;
     setStatus('جارٍ تجهيز الملف للمشاركة…');
