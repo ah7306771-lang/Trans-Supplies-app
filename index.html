@@ -763,15 +763,15 @@
   .wa-float-btn svg{width:30px;height:30px;fill:#fff;}
 
   .login-radio-btn{
-    position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 14px);z-index:9999;
+    position:fixed;right:18px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:9999;
     width:52px;height:52px;border-radius:50%;overflow:hidden;border:none;
     background:linear-gradient(135deg,var(--steel),var(--steel-dark));color:#fff;
     display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
     box-shadow:0 2px 10px rgba(0,0,0,.28);
     transition:transform .15s ease, box-shadow .15s ease;
   }
-  .login-radio-btn:hover{ transform:translateX(-50%) scale(1.06); }
-  .login-radio-btn:active{ transform:translateX(-50%) scale(.92); }
+  .login-radio-btn:hover{ transform:scale(1.06); }
+  .login-radio-btn:active{ transform:scale(.92); }
   .login-radio-btn .radio-icon-stop{ display:none; }
   .login-radio-btn.is-playing{ animation: radioPulse_ 1.4s ease-in-out infinite; }
   .login-radio-btn.is-playing .radio-icon-play{ display:none; }
