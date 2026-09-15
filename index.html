@@ -1256,7 +1256,7 @@
         وهذا تفويض منا بذلك مع القبول بإجراءات حوالة الحق فيما بين شركتي
         <span id="pvR1b">—</span> و<span id="pvR2b">—</span> .
         وفي حالة وجود رخصة منتهية أو رخص ورقية سارية أو منتهية أو إيصالات سحب للرخص سارية أو منتهية أو مطموسة
-        أو رقم قومي منتهي أو صورة بطاقة، يكون التحميل على مسئوليتنا دون أدنى مسئولية على شركتكم.
+        أو رقم قومي منتهي أو صورة بطاقة أو الإيصال مفقود أو الرخصة مفقودة، يكون التحميل على مسئوليتنا دون أدنى مسئولية على شركتكم.
       </div>
 
       <div class="closing">وتفضلوا بقبول فائق الاحترام ....</div>
@@ -1421,6 +1421,7 @@
       </table>
 
       <div class="tf2-note-line">التفويض ساري حتى تحميل الكمية</div>
+      <div class="tf2-note-line">التحميل على مسئوليتنا في حالة الإيصال مفقود أو الرخصة مفقودة</div>
       <div class="tf2-closing">وتفضلوا بقبول فائق الاحترام ،،،</div>
 
       <div class="sign-row sign-row-triple">
@@ -2418,25 +2419,17 @@
 </div>
 
 <script>
-/* Arabic-to-Latin transliteration for safe (ASCII-only) PDF file names.
-   Some phones/WhatsApp versions corrupt Arabic characters in shared/downloaded
-   file names (a known device/app-level bug), so exported file names are
-   built in Latin letters + numbers only. The document CONTENT stays fully
-   Arabic — this only affects the saved/shared file's name. */
+/* File-name cleaner for exported PDFs.
+   File names are kept in ARABIC (same wording as the document itself).
+   Only characters that are illegal in file names / file paths are removed,
+   and spaces are turned into dashes. */
 window.safeFileName = function(str){
-  var map = {
-    'ا':'a','أ':'a','إ':'i','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h',
-    'خ':'kh','د':'d','ذ':'th','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d',
-    'ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m',
-    'ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'a','ئ':'e','ؤ':'o',
-    '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'
-  };
   var s = String(str == null ? '' : str).trim();
-  s = s.replace(/[ً-ٰٟ]/g, ''); // strip Arabic diacritics
-  s = s.replace(/[؀-ۿ]/g, function(ch){ return map[ch] !== undefined ? map[ch] : ''; });
-  s = s.replace(/\s+/g, '-');
-  s = s.replace(/[^A-Za-z0-9\-_]/g, '');
+  s = s.replace(/[\u0000-\u001f\u007f]/g, '');       // control chars
+  s = s.replace(/[\\\/:*?"<>|]/g, '');               // illegal in file names
+  s = s.replace(/\s+/g, '-');                        // spaces -> dash
   s = s.replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+  s = s.replace(/^\.+/, '');                          // no leading dots
   return s;
 };
 </script>
@@ -3033,8 +3026,8 @@ window.safeFileName = function(str){
   }
 
   function qteFileName(){
-    const num = safeFileName($('qteNum').value) || 'New';
-    return `Quote-${num}.pdf`;
+    const num = safeFileName($('qteNum').value) || 'جديد';
+    return `عرض-سعر-${num}.pdf`;
   }
 
   function validateQteRequired(){
@@ -3398,9 +3391,9 @@ window.safeFileName = function(str){
   }
 
   function fileName(){
-    const num = safeFileName($('docNum').value) || 'New';
+    const num = safeFileName($('docNum').value) || 'جديد';
     const factory = safeFileName($('factory').value);
-    return `Tafweed-${num}${factory ? '-'+factory : ''}.pdf`;
+    return `تفويض-المصريين-${num}${factory ? '-'+factory : ''}.pdf`;
   }
 
   function requireDocNum(){
@@ -3648,8 +3641,8 @@ window.safeFileName = function(str){
   }
 
   function fileName2(){
-    const num = safeFileName($('docNum2').value) || 'New';
-    return `Tafweed-Aam-${num}.pdf`;
+    const num = safeFileName($('docNum2').value) || 'جديد';
+    return `تفويض-عام-${num}.pdf`;
   }
 
   function requireDocNum2(){
@@ -3787,8 +3780,8 @@ window.safeFileName = function(str){
   }
 
   function fileNameChecks(){
-    const num = safeFileName($('docNumChecks').value) || 'New';
-    return `Tafweed-Sheekat-${num}.pdf`;
+    const num = safeFileName($('docNumChecks').value) || 'جديد';
+    return `تفويض-شيكات-${num}.pdf`;
   }
 
   function requireFieldsChecks(){
@@ -4073,8 +4066,8 @@ window.safeFileName = function(str){
   }
 
   function ordFileName(){
-    const num = safeFileName($('ordNum').value) || 'New';
-    return `Order-${num}.pdf`;
+    const num = safeFileName($('ordNum').value) || 'جديد';
+    return `أمر-شراء-${num}.pdf`;
   }
 
   function validateOrdRequired(){
@@ -4228,8 +4221,8 @@ window.safeFileName = function(str){
   }
 
   function fileNameLeave(){
-    var n = safeFileName($('empNameLeave').value) || 'Employee';
-    return 'Leave-Request-' + n + '.pdf';
+    var n = safeFileName($('empNameLeave').value) || 'موظف';
+    return 'طلب-إجازة-' + n + '.pdf';
   }
 
   function requireFieldsLeave(){
@@ -4381,9 +4374,9 @@ window.safeFileName = function(str){
   }
 
   function fileNamePerm(){
-    var n = safeFileName($('empNamePerm').value) || 'Employee';
-    var t = $('reqTypePerm').value === 'اذن' ? 'Permission' : 'Mission';
-    return 'Request-' + t + '-' + n + '.pdf';
+    var n = safeFileName($('empNamePerm').value) || 'موظف';
+    var t = $('reqTypePerm').value === 'اذن' ? 'إذن' : 'مأمورية';
+    return 'طلب-' + t + '-' + n + '.pdf';
   }
 
   function requireFieldsPerm(){
@@ -4535,8 +4528,8 @@ window.safeFileName = function(str){
   }
 
   function fileNameAdv(){
-    var n = safeFileName($('empNameAdv').value) || 'Employee';
-    return 'Advance-Request-' + n + '.pdf';
+    var n = safeFileName($('empNameAdv').value) || 'موظف';
+    return 'طلب-سلفة-' + n + '.pdf';
   }
 
   function requireFieldsAdv(){
@@ -4676,8 +4669,8 @@ window.safeFileName = function(str){
   }
 
   function fileNameCash(){
-    var n = safeFileName($('empNameCash').value) || 'Employee';
-    return 'Cash-Request-' + n + '.pdf';
+    var n = safeFileName($('empNameCash').value) || 'موظف';
+    return 'طلب-صرف-نقدية-' + n + '.pdf';
   }
 
   function requireFieldsCash(){
