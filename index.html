@@ -1359,6 +1359,10 @@
       <label for="loadPlace2">مكان التحميل</label>
       <input type="text" id="loadPlace2" placeholder="مثال: السادات">
     </div>
+    <div class="field">
+      <label for="tableNote2">الجدول</label>
+      <input type="text" id="tableNote2" placeholder="يظهر بين قوسين في نهاية جملة التشرف">
+    </div>
 
     <div class="section-tag">بيانات الحمولة (الأصناف)</div>
     <div id="items2Wrap"></div>
@@ -1395,7 +1399,7 @@
         <tr><td class="tf2-lbl">عناية</td><td class="tf2-val" id="pv2Attention">—</td></tr>
       </table>
 
-      <div class="tf2-banner">تتشرف شركة ترانس سبلاي للتوريدات بإرسال التفويض التالي بيانه :-</div>
+      <div class="tf2-banner">تتشرف شركة ترانس سبلاي للتوريدات بإرسال التفويض التالي بيانه :-<span id="pv2TableNote"></span></div>
 
       <div class="tf2-two-col">
         <div class="tf2-col">
@@ -1420,7 +1424,7 @@
       <div class="section-tag" style="margin:14px 0 6px;">بيانات الحمولة</div>
       <table class="dtable2" id="pv2Table">
         <colgroup>
-          <col style="width:14%;"><col style="width:38%;"><col style="width:14%;"><col style="width:12%;"><col style="width:22%;">
+          <col style="width:13%;"><col style="width:25%;"><col style="width:12%;"><col style="width:10%;"><col style="width:15%;"><col style="width:25%;">
         </colgroup>
         <thead>
           <tr>
@@ -1429,15 +1433,17 @@
             <th>النوع</th>
             <th>الطن</th>
             <th>عدد الطرود</th>
+            <th>المواصفة</th>
           </tr>
         </thead>
         <tbody id="pv2TableBody">
-          <tr><td colspan="5" class="empty-note">أضف صنفًا واحدًا على الأقل ليظهر الجدول هنا</td></tr>
+          <tr><td colspan="6" class="empty-note">أضف صنفًا واحدًا على الأقل ليظهر الجدول هنا</td></tr>
         </tbody>
         <tfoot>
           <tr class="total-row">
             <td colspan="4">الاجمـــــــالي</td>
             <td id="pv2Total">0</td>
+            <td></td>
           </tr>
         </tfoot>
       </table>
@@ -3530,7 +3536,7 @@ window.safeFileName = function(str){
   let item2Seq = 0;
   function newItem2(){
     item2Seq++;
-    return { id:'gi'+item2Seq, diameter:'', type:'', ton:'', parcels:'' };
+    return { id:'gi'+item2Seq, diameter:'', type:'', ton:'', parcels:'', spec:'' };
   }
 
   const typeOptions = ['عز', 'جارحي', 'السويس', 'المراكبي'];
@@ -3572,6 +3578,7 @@ window.safeFileName = function(str){
         <div class="mini"><label>النوع</label><select data-item2="${it.id}" data-key="type">${typeSelectOptions(it.type)}</select></div>
         <div class="mini"><label>الطن</label><input type="text" data-item2="${it.id}" data-key="ton" value="${esc(it.ton)}" placeholder="الطن"></div>
         <div class="mini"><label>عدد الطرود</label><input type="text" data-item2="${it.id}" data-key="parcels" value="${esc(it.parcels)}" placeholder="عدد الطرود"></div>
+        <div class="mini" style="grid-column:1 / -1;"><label>المواصفة</label><input type="text" data-item2="${it.id}" data-key="spec" value="${esc(it.spec)}" placeholder="المواصفة"></div>
         <button class="rm" title="حذف الصنف" data-rm-item2="${it.id}">×</button>
       `;
       wrap.appendChild(row);
@@ -3598,11 +3605,13 @@ window.safeFileName = function(str){
     $('pv2License').textContent = $('driverLicense2').value.trim() || '—';
     $('pv2CarNum').textContent = $('carNumber2').value.trim() || '—';
     $('pv2Trailer').textContent = $('trailerNumber2').value.trim() || '—';
+    const tblNote = $('tableNote2').value.trim();
+    $('pv2TableNote').innerHTML = tblNote ? ' (<bdi>' + esc(tblNote) + '</bdi>)' : '';
 
     const tbody = $('pv2TableBody');
     tbody.innerHTML = '';
     const place = $('loadPlace2').value.trim() || '—';
-    const validItems = items2.filter(it => it.diameter || it.type || it.ton || it.parcels);
+    const validItems = items2.filter(it => it.diameter || it.type || it.ton || it.parcels || it.spec);
     let totalParcels = 0;
     function descFor(it){
       if(!it.diameter) return '—';
@@ -3610,7 +3619,7 @@ window.safeFileName = function(str){
       return typePart + '<bdi>' + esc(it.diameter) + '</bdi>' + ' ملي';
     }
     if(validItems.length === 0){
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-note">أضف صنفًا واحدًا على الأقل ليظهر الجدول هنا</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="empty-note">أضف صنفًا واحدًا على الأقل ليظهر الجدول هنا</td></tr>';
     } else {
       validItems.forEach((it, i) => {
         const tr = document.createElement('tr');
@@ -3621,6 +3630,7 @@ window.safeFileName = function(str){
             <td>${esc(it.type)||'—'}</td>
             <td>${esc(it.ton)||'—'}</td>
             <td>${esc(it.parcels)||'—'}</td>
+            <td>${esc(it.spec)||'—'}</td>
           `;
         } else {
           tr.innerHTML = `
@@ -3628,6 +3638,7 @@ window.safeFileName = function(str){
             <td>${esc(it.type)||'—'}</td>
             <td>${esc(it.ton)||'—'}</td>
             <td>${esc(it.parcels)||'—'}</td>
+            <td>${esc(it.spec)||'—'}</td>
           `;
         }
         tbody.appendChild(tr);
@@ -3638,7 +3649,7 @@ window.safeFileName = function(str){
     $('pv2Total').textContent = totalParcels || 0;
   }
 
-  ['docNum2','docDate2','supplierName2','attention2','driverName2','driverLicense2','carNumber2','trailerNumber2','loadPlace2'].forEach(id => {
+  ['docNum2','docDate2','supplierName2','attention2','driverName2','driverLicense2','carNumber2','trailerNumber2','loadPlace2','tableNote2'].forEach(id => {
     if ($(id)) $(id).addEventListener('input', renderPreview2);
   });
   $('addItem2Btn').addEventListener('click', addItem2);
